@@ -57,3 +57,4 @@ dkms.conf
 # locals
 .org
 credentials.txt
+esiti_wallbox.csv

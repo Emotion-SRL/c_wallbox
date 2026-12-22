@@ -61,19 +61,25 @@ e lo script riusa il `serial_number.txt` esistente.
 | `ws-log.txt` | log del client |
 | `restart.log`, `update.log` | log dei riavvii e degli update |
 
-### Wallbox ancora sul flusso Python
+### Tutto in automatico dal PC (wallbox nuove e vecchie)
 
-Dal PC, sulla stessa rete della wallbox:
+Con il PC su `EmotionWiFi`:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File migra_wallbox.ps1 -Ip <ip>
+powershell -ExecutionPolicy Bypass -File prepara_wallbox.ps1
 ```
 
-Aggiunge la chiave SSH del PC (chiede la password di root), lancia `wb_migrate.sh`,
-riavvia, controlla e toglie la chiave. `wb_migrate.sh` tiene il seriale, rimuove
-`wallbox_smart`, Python e git, installa il client con `wb_provision.sh` (senza
-login), installa la pagina WiFi e spegne il terminale web e il broker MQTT.
-Non servono le credenziali.
+Fa accendere la wallbox e la cerca in rete. Se non compare,
+collega il PC al suo access point `Omega-XXXX`, le imposta la WiFi e torna indietro.
+Poi lancia `wb_migrate.sh`, riavvia, esegue i test di `wb_check.sh` e scrive l'esito
+in `esiti_wallbox.csv`. Con `-Ip <ip>` salta la ricerca.
+
+Chiede la password di root (e, solo se servono, quella della WiFi e, per le
+wallbox senza seriale, l'account `emotion-projects.eu` e l'azienda). La chiave SSH del PC viene tolta se tutti i test passano.
+
+`wb_migrate.sh` tiene il seriale se c'è già (altrimenti lo fa assegnare), rimuove
+`wallbox_smart`, Python e git, installa il client con `wb_provision.sh`, installa la
+pagina WiFi e spegne il terminale web e il broker MQTT.
 
 ## 4. Cambiare il seriale
 
