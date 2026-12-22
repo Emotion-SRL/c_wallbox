@@ -38,9 +38,10 @@ RC_LOCAL="/etc/rc.local"
 BOOT_DELAY=60
 # The watchdog must not jump in during that window and start the loop early (which would
 # defeat the delay), so it stays quiet until the box has been up longer than the delay.
-# Set above BOOT_DELAY with a margin so rc.local's delayed loop is already up by then and
-# the watchdog only ever acts as a crash-recovery net afterwards.
-WATCHDOG_MIN_UPTIME=$((BOOT_DELAY + 30))
+# BOOT_DELAY counts from when rc.local runs, which is well after power-on, while uptime
+# counts from power-on: the margin must cover the whole boot, or the watchdog starts a
+# second loop (two clients on the same serial).
+WATCHDOG_MIN_UPTIME=$((BOOT_DELAY + 240))
 
 # GitHub PUBLIC release config for the binary download/auto-update.
 # The repo is public, so no token is needed. We do NOT hardcode the asset file name:

@@ -61,6 +61,20 @@ e lo script riusa il `serial_number.txt` esistente.
 | `ws-log.txt` | log del client |
 | `restart.log`, `update.log` | log dei riavvii e degli update |
 
+### Wallbox ancora sul flusso Python
+
+Dal PC, sulla stessa rete della wallbox:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File migra_wallbox.ps1 -Ip <ip>
+```
+
+Aggiunge la chiave SSH del PC (chiede la password di root), lancia `wb_migrate.sh`,
+riavvia, controlla e toglie la chiave. `wb_migrate.sh` tiene il seriale, rimuove
+`wallbox_smart`, Python e git, installa il client con `wb_provision.sh` (senza
+login), installa la pagina WiFi e spegne il terminale web e il broker MQTT.
+Non servono le credenziali.
+
 ## 4. Cambiare il seriale
 
 Il client legge il seriale **solo all'avvio**, da `/root/serial_number.txt`.
